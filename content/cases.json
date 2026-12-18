@@ -167,31 +167,6 @@
           ]
         },
         {
-          "heading": "Beyond the app",
-          "body": [
-            "The same principles carry into Siiru's web presence. With AI as a pair programmer, I designed and built a new company profile and a public report that shows donors where their gifts went."
-          ],
-          "blocks": [
-            {
-              "type": "builds",
-              "items": [
-                [
-                  "https://ridwanahmadm.github.io/siiru-new-company-profile/",
-                  "assets/img/proto/siiru-new-company-profile.jpg",
-                  "Siiru company profile",
-                  "Bilingual company website"
-                ],
-                [
-                  "https://ridwanahmadm.github.io/charity-report-dashboard/",
-                  "assets/img/proto/charity-report-dashboard.jpg",
-                  "Siiru impact report",
-                  "Where donations went"
-                ]
-              ]
-            }
-          ]
-        },
-        {
           "heading": "How I work with the team",
           "body": [
             "Every new design or iteration at Siiru goes through critique with developers, the PM and the leadership team. Critique is where competing priorities become shared decisions; the booking flow is one design that changed because of it.",
