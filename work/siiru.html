@@ -170,6 +170,27 @@
         </div>
         
       </section>
+      <section class="case-section" id="design-system">
+        <h2>A design system for designers, developers and AI agents</h2>
+        <div class="case-text">
+          <p>Siiru's design system holds 56 component sets, 32 colour styles and 27 text styles in one Figma library. I maintain the library and its documentation.</p>
+          <p>A Figma library mostly serves designers. Developers need exact values they can use in code, and AI agents need rules in plain text, or they fill the gaps with colours and components that do not exist. So I worked with Claude to document the system for all three.</p>
+          <div class="note"><p>The version for AI agents is generated from the page people read, so the two stay in step. Every change is logged, and text colours are checked against WCAG 2.2 AA. The documentation is new, so I have no adoption figures yet.</p></div>
+        </div>
+        <div class="readers">
+          <figure><div class="reader-view"><img src="../assets/img/siiru-ds/buttons.jpg" alt="Siiru buttons in two styles, each shown in five states" width="1200" height="750" loading="lazy" decoding="async"></div><figcaption><strong>Designers</strong>Every component with its variants labelled, a short note on when to use it, and wording rules in English, Indonesian and Malay.</figcaption></figure>
+          <figure><div class="reader-view"><pre tabindex="0" role="region" aria-label="Design tokens as CSS variables"><code>--siiru-primary: #2E3191;
+--siiru-accent: #10E492;
+--siiru-text-primary: #16172E;
+--siiru-radius-m: 12px;
+--siiru-spacing-m: 16px;</code></pre></div><figcaption><strong>Developers</strong>One page with live examples, colour, type and spacing as code, and notes on where the app and the websites differ.</figcaption></figure>
+          <figure><div class="reader-view"><pre tabindex="0" role="region" aria-label="Rules for AI agents"><code>Use token names as written.
+Never invent colours, sizes or
+components that are not listed.
+If code and Figma disagree,
+follow Figma.</code></pre></div><figcaption><strong>AI agents</strong>The same content as plain text and data files, with rules to follow before writing any interface code.</figcaption></figure>
+        </div>
+      </section>
       <section class="case-section">
         <h2>The product film</h2>
         <div class="case-text">

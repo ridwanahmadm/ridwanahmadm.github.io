@@ -160,6 +160,45 @@
           ]
         },
         {
+          "heading": "A design system for designers, developers and AI agents",
+          "id": "design-system",
+          "body": [
+            "Siiru's design system holds 56 component sets, 32 colour styles and 27 text styles in one Figma library. I maintain the library and its documentation.",
+            "A Figma library mostly serves designers. Developers need exact values they can use in code, and AI agents need rules in plain text, or they fill the gaps with colours and components that do not exist. So I worked with Claude to document the system for all three."
+          ],
+          "blocks": [
+            {
+              "type": "readers",
+              "items": [
+                {
+                  "who": "Designers",
+                  "text": "Every component with its variants labelled, a short note on when to use it, and wording rules in English, Indonesian and Malay.",
+                  "img": "assets/img/siiru-ds/buttons.jpg",
+                  "alt": "Siiru buttons in two styles, each shown in five states",
+                  "w": 1200,
+                  "h": 750
+                },
+                {
+                  "who": "Developers",
+                  "text": "One page with live examples, colour, type and spacing as code, and notes on where the app and the websites differ.",
+                  "code": "--siiru-primary: #2E3191;\n--siiru-accent: #10E492;\n--siiru-text-primary: #16172E;\n--siiru-radius-m: 12px;\n--siiru-spacing-m: 16px;",
+                  "label": "Design tokens as CSS variables"
+                },
+                {
+                  "who": "AI agents",
+                  "text": "The same content as plain text and data files, with rules to follow before writing any interface code.",
+                  "code": "Use token names as written.\nNever invent colours, sizes or\ncomponents that are not listed.\nIf code and Figma disagree,\nfollow Figma.",
+                  "label": "Rules for AI agents"
+                }
+              ]
+            },
+            {
+              "type": "note",
+              "text": "The version for AI agents is generated from the page people read, so the two stay in step. Every change is logged, and text colours are checked against WCAG 2.2 AA. The documentation is new, so I have no adoption figures yet."
+            }
+          ]
+        },
+        {
           "heading": "The product film",
           "body": [
             "I directed and built a two-minute film in Remotion, so the video is a React project. One project renders five versions, each with its own language, currency and voice-over. Prices inside the recorded app screens are found with OCR and rewritten in RM or S$, and an automated check reviews all 19 scenes in every version before export."
