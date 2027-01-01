@@ -420,7 +420,11 @@ html:not(.js) .live-start, .live-start[hidden] { display: none; }
 .reader-view code { font-family: var(--mono); font-size: 14px; line-height: 1.75; color: var(--ink); }
 .readers figcaption { font-size: 15px; color: var(--ink-soft); }
 .readers figcaption strong { display: block; font-size: 17px; font-weight: 500; }
-@media (max-width: 860px) { .readers { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+@media (max-width: 860px) {
+  .readers { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .reader-view:has(pre) { aspect-ratio: auto; }
+  .reader-view pre { padding-block: 24px; }
+}
 
 /* One page-load sequence (home hero only) */
 @media (prefers-reduced-motion: no-preference) {
