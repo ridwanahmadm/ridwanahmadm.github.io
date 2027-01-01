@@ -2,15 +2,16 @@
   "_help": "Source for every page in /work. Edit here, then run: node tools/build.mjs. Writing rules live in DESIGN.md.",
   "order": [
     "siiru",
-    "mahabbati",
     "hijra-ekyc",
+    "lughati",
+    "mahabbati",
     "hijra-homepage",
     "hijra-first-100k",
     "pertamina-hmi",
-    "hijra-loyalty",
     "interaction-studies",
-    "qurban-plus",
-    "compfest-ux-academy"
+    "compfest-ux-academy",
+    "hijra-loyalty",
+    "qurban-plus"
   ],
   "cases": {
     "siiru": {
@@ -208,8 +209,8 @@
       "part": "I designed most of the app's core flows and own its final visual style and design decisions, across app and web. I also made the product film, mentor a junior designer and run design critiques."
     },
     "hijra-ekyc": {
-      "title": "Making identity verification easier to get right",
-      "summary": "Three iterations of Hijra's ID check. Clearer capture guidance and an explicit review step moved more new customers to automatic approval instead of manual review.",
+      "title": "Hijra: 16% more automatic approvals from a clearer ID check",
+      "summary": "Three iterations of a bank's ID check. The first tested well and still failed in production. The next two made it easy for people to check their own details, and moved more new customers to automatic approval.",
       "facts": [
         [
           "Role",
@@ -225,7 +226,7 @@
         ],
         [
           "Outcome",
-          "+16% automated approvals"
+          "+16% automatic approvals"
         ]
       ],
       "cover": {
@@ -244,10 +245,10 @@
           "blocks": [
             {
               "type": "image",
-              "src": "assets/img/work/969-356-imgImage10.webp",
+              "src": "assets/img/work/ekyc-original-flow.jpg",
               "alt": "The original Hijra e-KYC flow from introduction to ID capture and data entry",
-              "w": 1800,
-              "h": 1031,
+              "w": 1730,
+              "h": 416,
               "caption": "The original flow: capture the ID, then a long form most people skimmed."
             }
           ]
@@ -260,11 +261,12 @@
           "blocks": [
             {
               "type": "image",
-              "src": "assets/img/work/969-356-imgImage.webp",
+              "src": "assets/img/work/ekyc-2022.jpg",
               "alt": "First iteration of the identity data review screen",
-              "w": 1800,
-              "h": 1743,
-              "caption": "2022: a review screen with a short countdown."
+              "w": 1560,
+              "h": 1390,
+              "caption": "2022: a review screen with a short countdown.",
+              "mid": true
             }
           ]
         },
@@ -272,15 +274,15 @@
           "heading": "2023: an explicit review step",
           "body": [
             "I removed the timer, brought the personal details onto the review screen, added a confirmation sheet and clarified the ID photo frame so captures were sharper from the start.",
-            "Automated approvals rose 13%, and we received no complaints about the flow from Q2 to Q4."
+            "Automatic approvals rose 13%, and we received no complaints about the flow from Q2 to Q4."
           ],
           "blocks": [
             {
               "type": "image",
-              "src": "assets/img/work/969-356-imgImage21.webp",
+              "src": "assets/img/work/ekyc-2023.jpg",
               "alt": "Second iteration with an ID frame, data review and confirmation sheet",
-              "w": 1800,
-              "h": 881,
+              "w": 1690,
+              "h": 770,
               "caption": "2023: clearer frame, review, then a confirmation sheet."
             }
           ]
@@ -294,10 +296,10 @@
           "blocks": [
             {
               "type": "image",
-              "src": "assets/img/work/969-356-imgImage22.webp",
+              "src": "assets/img/work/ekyc-2024.jpg",
               "alt": "Capture guidance for the ID photo, the selfie and the selfie with ID",
-              "w": 1800,
-              "h": 1033,
+              "w": 1680,
+              "h": 880,
               "caption": "2024: guided capture for the ID, the selfie and the selfie with ID."
             },
             {
@@ -313,7 +315,7 @@
         {
           "heading": "Outcome",
           "body": [
-            "The final iteration shipped at the end of Q4 2024. By February 2025, automated approvals were up 16%, with fewer customers waiting on manual review and less load on operations and support."
+            "The final iteration shipped at the end of Q4 2024. By February 2025, automatic approvals were up 16%, with fewer customers waiting on manual review and less load on operations and support."
           ]
         },
         {
@@ -333,7 +335,7 @@
       "part": "I owned all three iterations, from capture guidance to review and recovery, working with the PM, engineers, operations and compliance."
     },
     "hijra-homepage": {
-      "title": "A clearer homepage for everyday banking",
+      "title": "Hijra: 12% more monthly transacting users from a clearer homepage",
       "summary": "Hijra's home screen had grown crowded as teams added features and promotions. I rebuilt its hierarchy around the actions and benefits customers use most.",
       "facts": [
         [
@@ -350,7 +352,7 @@
         ],
         [
           "Outcome",
-          "+12% monthly transactional users"
+          "+12% monthly transacting users"
         ]
       ],
       "cover": {
@@ -424,7 +426,7 @@
         {
           "heading": "Outcome",
           "body": [
-            "Monthly transactional users grew 12% and engagement time 8%. Follow-up feedback also showed better awareness of the benefits customers already had."
+            "Monthly transacting users grew 12% and engagement time 8%. Follow-up feedback also showed better awareness of the benefits customers already had."
           ]
         },
         {
@@ -444,7 +446,7 @@
       "part": "I reshaped the information hierarchy, designed the new homepage and facilitated four rounds of critique with people from several divisions to agree on it."
     },
     "hijra-first-100k": {
-      "title": "Giving people a reason to join before the bank launched",
+      "title": "Hijra: a reason to join before the bank launched",
       "summary": "While Hijra's banking features waited for regulatory approval, research led us to everyday Islamic lifestyle features that made the app useful from the first day.",
       "facts": [
         [
@@ -1162,12 +1164,224 @@
       ],
       "links": [
         [
-          "Get Mahabbati on Google Play",
-          "https://play.google.com/store/apps/details?id=com.kasministudio.mahabbatimobile"
-        ],
-        [
           "Visit the microsite",
           "https://ridwanahmadm.github.io/Mahabbati/"
+        ]
+      ],
+      "live": [
+        [
+          "Get Mahabbati on Google Play",
+          "https://play.google.com/store/apps/details?id=com.kasministudio.mahabbatimobile"
+        ]
+      ]
+    },
+    "lughati": {
+      "title": "Lughati: understand the Qur'an you already recite",
+      "summary": "Lughati is a free web app that teaches Indonesian speakers the meaning of Qur'anic Arabic, word by word, starting with Al-Fatihah. I took it from a written brief to a live product in three weeks, with AI agents writing the code.",
+      "part": "I set the problem, the product rules and every product decision, reviewed each screen, and used the app daily to find what was wrong. AI agents wrote the code and checked word meanings against sources I approved.",
+      "live": [
+        [
+          "Try Lughati",
+          "https://lughati.hellomaarif.workers.dev/"
+        ],
+        [
+          "How to try it without Indonesian",
+          "#try"
+        ]
+      ],
+      "facts": [
+        [
+          "Role",
+          "Product owner and designer"
+        ],
+        [
+          "Timeline",
+          "Three weeks, from December 2026"
+        ],
+        [
+          "Built with",
+          "Claude Code, React, Cloudflare"
+        ],
+        [
+          "Status",
+          "Live, free, early version"
+        ]
+      ],
+      "cover": {
+        "stills": [
+          "assets/img/lughati/word.jpg",
+          "assets/img/lughati/home.jpg",
+          "assets/img/lughati/surah.jpg"
+        ],
+        "theme": "warm",
+        "poster": "assets/img/lughati/og.jpg",
+        "alt": "Three Lughati screens: a new word highlighted in its verse, the learning path, and Al-Fatihah with known words underlined"
+      },
+      "sections": [
+        {
+          "heading": "The problem: fluent in the sound, not the meaning",
+          "body": [
+            "Many Indonesian Muslims learn to read the Qur'an as children. They recite Al-Fatihah at least 17 times a day in the obligatory prayers, yet many of us stop at the sound. I wanted to understand what I was reciting, so I built the app I was missing.",
+            "It is for people who can already read Arabic script, have five to fifteen minutes a day and study on their phone. The brief came from my own need. I have not interviewed other learners yet, so its assumptions still have to be tested."
+          ]
+        },
+        {
+          "heading": "The first lesson is something you already know",
+          "body": [
+            "Most language courses open with greetings. Lughati opens with Al-Fatihah, because learners already know it by heart and can use the result in their next prayer. Every word is taught inside its verse, with a real recitation.",
+            "Progress is counted in words recognised, not only in points. After the first lesson the profile reads 2,699 of the 77,429 words in the Qur'an, because a few words appear very often."
+          ],
+          "blocks": [
+            {
+              "type": "screens",
+              "theme": "warm",
+              "items": [
+                [
+                  "assets/img/lughati/word.jpg",
+                  "A word in its verse",
+                  "The new word is highlighted where it appears, then explained."
+                ],
+                [
+                  "assets/img/lughati/answer.jpg",
+                  "Feedback",
+                  "Every answer has a link to report a meaning that looks wrong."
+                ],
+                [
+                  "assets/img/lughati/surah.jpg",
+                  "Al-Fatihah",
+                  "Words you know are underlined inside the verse itself."
+                ],
+                [
+                  "assets/img/lughati/profile.jpg",
+                  "Progress",
+                  "A share of the Qur'an, calculated from the text."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Try the first lesson here",
+          "id": "try",
+          "body": [
+            "This is the live product running inside the page. It needs no account, and progress stays in your own browser."
+          ],
+          "blocks": [
+            {
+              "type": "live",
+              "src": "https://lughati.hellomaarif.workers.dev/",
+              "title": "Lughati, live app in Indonesian",
+              "poster": "assets/img/lughati/home.jpg",
+              "alt": "Lughati's learning path after the first lesson",
+              "start": "Start Lughati here",
+              "open": "Open Lughati in a new tab",
+              "body": [
+                "The interface is in Indonesian. These five labels are enough to find your way through a first lesson."
+              ],
+              "words": [
+                [
+                  "Mulai",
+                  "Start"
+                ],
+                [
+                  "Lanjut",
+                  "Continue"
+                ],
+                [
+                  "Mulai dari awal",
+                  "Start from the beginning"
+                ],
+                [
+                  "Periksa",
+                  "Check my answer"
+                ],
+                [
+                  "Tidak bisa mendengar sekarang",
+                  "I can't listen right now"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "What I left out of the usual learning app",
+          "body": [
+            "The easy route was to copy Duolingo: hearts, gems, a shop and leagues. I kept the parts that help people learn, which are short sessions, instant feedback and a streak. I left out the parts that punish mistakes or rank people, because being penalised for misreading a sacred text feels wrong, and learning it should not become a contest.",
+            "The trade-off is real. Those mechanics are proven to bring people back, and I gave them up on purpose. Instead, the streak forgives a missed day, and each word returns for review when it is likely to be forgotten."
+          ]
+        },
+        {
+          "heading": "AI writes the code, but never invents a meaning",
+          "body": [
+            "A wrong word in a language app is a bug. A wrong word about the Qur'an is a breach of trust. So no Arabic text or meaning may come from the model's memory: each one has to be traced to a source, and nothing is generated while the app runs.",
+            "When scholars differ or the sources disagree, the word is held back from lessons and listed for a teacher to settle."
+          ],
+          "blocks": [
+            {
+              "type": "stats",
+              "items": [
+                [
+                  "1,636",
+                  "word meanings checked"
+                ],
+                [
+                  "1,557",
+                  "taught in lessons"
+                ],
+                [
+                  "79",
+                  "held back for a teacher"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "What using it every day changed",
+          "body": [
+            "Before adding more features, I used the first release for two weeks. The automated tests were passing. These problems only showed up in real use."
+          ],
+          "blocks": [
+            {
+              "type": "changes",
+              "head": [
+                "What I noticed",
+                "What changed"
+              ],
+              "rows": [
+                [
+                  "Review questions offered wrong answers I had never been taught, so reviewing felt like a new lesson.",
+                  "Answer choices now come from words the learner already knows."
+                ],
+                [
+                  "The recording for a word did not always match the form on the card, because that form never appears alone in the Qur'an.",
+                  "The card now says which form you are hearing."
+                ],
+                [
+                  "Reminders set for after the dawn prayer never arrived. The app's own quiet hours were silencing them.",
+                  "Dawn reminders now get through, and Settings shows when the next one is due."
+                ],
+                [
+                  "An agent wrote a grammar lesson ahead of its place in the curriculum.",
+                  "I had it removed. Lessons are now released in learning order."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "What is not proven yet",
+          "body": [
+            "Lughati is an early version. I have no retention or learning results to show, and a teacher has not finished reviewing the content. It helps people recognise words; it does not replace a teacher or a commentary.",
+            "Next, I want to watch other learners use it and find out what makes them come back on the second day, or stop."
+          ]
+        }
+      ],
+      "note": "Quran data provided by Quran Foundation. Indonesian translation by the King Fahd Complex in Madinah. Word counts are from Lughati's own curriculum data, January 2027.",
+      "links": [
+        [
+          "Open Lughati",
+          "https://lughati.hellomaarif.workers.dev/"
         ]
       ]
     }

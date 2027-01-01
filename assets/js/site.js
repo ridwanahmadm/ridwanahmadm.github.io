@@ -112,14 +112,36 @@ $$('[data-film]').forEach((film) => {
   });
 });
 
+// A live product inside the page: the app is fetched only when someone starts it.
+$$('[data-live]').forEach((box) => {
+  const start = $('.live-start', box);
+  const status = $('.live-status', box);
+  const screen = $('.phone-screen', box);
+  start.addEventListener('click', () => {
+    const frame = document.createElement('iframe');
+    frame.src = box.dataset.live;
+    frame.title = box.dataset.title;
+    frame.allow = 'autoplay';
+    start.disabled = true;
+    status.textContent = 'Loading the app…';
+    frame.addEventListener('load', () => {
+      start.hidden = true;
+      status.textContent = 'The app is running in the phone. Choose Mulai to begin.';
+      frame.focus();
+    }, { once: true });
+    screen.replaceChildren(frame);
+  });
+});
+
 // Page transitions: the clicked cover morphs into the case-study cover.
 $$('[data-vt]').forEach((media) => {
-  const link = media.closest('a');
-  if (!link) return;
-  link.addEventListener('click', () => {
+  const row = media.closest('.work');
+  if (!row) return;
+  const links = row.matches('a') ? [row] : $$('a[href^="work/"]', row);
+  links.forEach((link) => link.addEventListener('click', () => {
     $$('[data-vt]').forEach((m) => { m.style.viewTransitionName = ''; });
     media.style.viewTransitionName = media.dataset.vt;
-  });
+  }));
 });
 addEventListener('pagereveal', (e) => {
   const from = window.navigation?.activation?.from?.url || '';

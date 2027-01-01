@@ -30,7 +30,7 @@ No shadows, no glass, no grain, no dark mode. The only gradient is the hero sky 
 
 Scale (px): 14 meta · 17 body · 20 lead · 26 item title · 40 section · 72 display. Body line length ≤ 66ch, line-height 1.6.
 
-**Shape:** media radius 6px; buttons are underlined text links; no cards with borders + shadows.
+**Shape:** media radius 6px; actions are underlined text links, with one exception: a single solid Ink button (`.btn`, 48px) for opening or starting a product people can use right now. No cards with borders + shadows.
 
 ## Contrast (WCAG 2.2 AA, checked)
 
@@ -61,11 +61,20 @@ More work: four text links
 Siiru, up close     (sky band — the one bold moment)
 [list of 8 designs + note][large phone, switches on click]
 -------------------------------------------------------------------
-Siiru product film  [16:9 player] chapters as text
-How I use AI        table: stage | AI helps | I decide ; four live builds
-About               portrait + bio ; experience table ; mentoring ; research
+How I lead          three columns
+How I use AI        table: work | what AI did | what I decided ; three live builds
+Product films       [16:9 players] chapters as text
+About               bio ; experience table ; research
 Think we'd make a great team?   (deep band) email, LinkedIn
 ```
+
+## Case pages (2027)
+
+- Same 12-column grid as the home rows: heading in columns 1 to 4, reading column from column 6 (max 680px), media full width. Every media edge lines up with the cover; only very tall images use `mid: true` and sit in the right columns.
+- Titles name the brand and then the result or the promise ("Hijra: 16% more automatic approvals from a clearer ID check").
+- Warm plate `#F0E7D8` is for Lughati only (from its own paper palette). Ink soft on it is 5.6:1.
+- `live` block: a working product inside the phone frame. The iframe is created only after the visitor presses Start; on small screens and without JavaScript the link opens the site instead.
+- Every case should show one decision that cost something, and say what is not proven.
 
 ## Motion
 
@@ -81,7 +90,7 @@ Easing `cubic-bezier(.2,.7,.2,1)`. Every UI duration ≤ 400ms. `prefers-reduced
 
 ## Hero
 
-The name is the H1 (NN/g: say who you are first; one or two lines at display size). The positioning sentence sits below it at 22–28px, then the domains line. A full sentence at display size is a known generated-page tell, so it is not used.
+The name is the H1 (NN/g: say who you are first; one or two lines at display size). The positioning sentence sits below it at 22–28px, then three facts in one short paragraph (two results, one shipped product). A full sentence at display size is a known generated-page tell, so it is not used.
 
 ## Writing
 
