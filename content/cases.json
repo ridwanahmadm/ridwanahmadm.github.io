@@ -88,56 +88,59 @@
         {
           "heading": "Eight screens and the decision behind each",
           "body": [
-            "These are recordings from the live app. Most of the flows are my designs, and I set the final visual style for all of them."
+            "These are recordings from the live app. Most of the flows are my designs, and I set the final visual style for all of them. Choose a screen to see what it does and why."
           ],
           "blocks": [
             {
-              "type": "phones",
+              "type": "viewer",
               "items": [
                 [
                   "home",
                   "Home",
-                  "The next prayer and an AI travel assistant come first. Services sit one tap below."
+                  "The home screen leads with what a Muslim needs today: the next prayer time and an AI assistant for travel questions. Services sit one tap below.",
+                  "An app people open every day is already trusted when they start planning a trip."
                 ],
                 [
                   "mutawwif",
                   "Booking a mutawwif",
-                  "Experience, languages, rating, wheelchair support and price are on the card, so guides can be compared at a glance."
+                  "Each guide card shows years of experience, city, languages, rating, wheelchair support and a starting price, with Quick Book on the card itself.",
+                  "People compare guides without opening every profile. I wrote a think-aloud usability test with SUS scoring for this flow."
                 ],
                 [
                   "transport",
                   "Transport",
-                  "Seats and luggage space come before price, with a certified driver badge."
+                  "Cars are listed by seats and luggage space before price, with a certified driver badge on every option.",
+                  "Pilgrims travel as families with heavy bags, so capacity decides the booking."
                 ],
                 [
                   "plantrip",
-                  "Plan Your Trip",
-                  "Guided questions replace an empty prompt, and the AI shows the steps it takes."
-                ]
-              ]
-            },
-            {
-              "type": "phones",
-              "items": [
+                  "Plan Your Trip, with AI",
+                  "A few plain questions replace an empty prompt. While the plan is built, the app shows what it is doing: finding places in Madinah, fitting prayer times, planning the route.",
+                  "Guided input gives better results, and visible steps make the plan easier to trust. Planning a DIY Umrah can otherwise take 40 to 60 hours."
+                ],
                 [
                   "insurance",
                   "Insurance claims",
-                  "Active protection, the claim deadline and three steps sit on the first screen."
+                  "The claim is the starting point. Active protection, the claim deadline and three steps (choose, fill in, submit) are on the first screen.",
+                  "People file claims while stressed and far from home."
                 ],
                 [
                   "sadaqah",
                   "Waqaf and sadaqah",
-                  "Each gift is a concrete item with a price and one Donate button."
+                  "Each gift is a concrete item with a price, such as an iftar food pack at Masjidil Haram, with a single Donate button.",
+                  "A specific gift is easier to decide on than an open amount."
                 ],
                 [
                   "senddua",
                   "Send Dua",
-                  "Pilgrims create a dua folder; friends add duas through a WhatsApp link."
+                  "Pilgrims create a dua folder, and friends and family add their duas through a WhatsApp link.",
+                  "It builds on a tradition people already practise, and every shared link brings someone new to the app."
                 ],
                 [
                   "services",
                   "Services",
-                  "Seventeen services grouped by intent, with New and Soon labels."
+                  "Seventeen services are grouped by what people want to do: worship, travel and protection, with New and Soon labels.",
+                  "The catalogue can keep growing without becoming hard to scan."
                 ]
               ]
             }
@@ -502,7 +505,7 @@
         {
           "heading": "Outcome",
           "body": [
-            "Monthly transacting users grew 12% and engagement time 8%. Survey results also showed better awareness of free transfers."
+            "Monthly transacting users grew 12% and retention 8%. Survey results also showed better awareness of free transfers."
           ]
         },
         {

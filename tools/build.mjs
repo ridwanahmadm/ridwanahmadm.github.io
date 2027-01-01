@@ -44,6 +44,25 @@ const live = (b) => `<div class="live" data-live="${esc(b.src)}" data-title="${e
           </div>
         </div>`;
 
+// One phone, several recordings: the list opens a design and the phone follows. On small screens each design carries its own phone.
+const viewer = (b) => `<div class="viewer">
+          <ul class="designs viewer-list">
+            ${b.items.map(([v, t, what, why], i) => `<li class="design">
+              <button type="button" aria-expanded="${i === 0}" aria-controls="d-${v}"><span>${esc(t)}</span></button>
+              <div class="design-body" id="d-${v}"><div>
+                ${clip(v, t).replace('class="phone"', 'class="phone design-phone"')}
+                <p>${esc(what)}</p>
+                <p>${esc(why)}</p>
+              </div></div>
+            </li>`).join('\n            ')}
+          </ul>
+          <div class="viewer-stage">
+            <div class="phone"><div class="phone-screen">
+              ${b.items.map(([v]) => `<video src="../assets/media/app-${v}.mp4" poster="../assets/media/app-${v}.jpg" muted playsinline aria-hidden="true" preload="none"></video>`).join('\n              ')}
+            </div><button class="clip-btn" type="button"></button></div>
+          </div>
+        </div>`;
+
 // Two versions of one screen at the same scale, next to the order that explains the change.
 const compare = (b) => `<div class="compare">
           ${b.items.map((x) => `<figure><img src="${rel(x.src)}" alt="${esc(x.alt)}" width="${x.w}" height="${x.h}" loading="lazy" decoding="async"><figcaption><strong>${esc(x.t)}</strong>${esc(x.d)}</figcaption></figure>`).join('\n          ')}
@@ -83,6 +102,7 @@ function block(b) {
         </table>`;
     case 'live': return live(b);
     case 'compare': return compare(b);
+    case 'viewer': return viewer(b);
     case 'readers': return readers(b);
     default: throw new Error(`Unknown block type: ${b.type}`);
   }

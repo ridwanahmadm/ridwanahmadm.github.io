@@ -169,7 +169,7 @@ a.work-media { display: block; }
 .plate .phone { height: 80%; width: auto; flex: none; }
 .plate .phone:nth-child(2) { height: 88%; }
 
-/* Siiru, up close — the one bold moment */
+/* Screen viewer (Siiru case) */
 .band { background: var(--sky); }
 .viewer { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; align-items: start; }
 .viewer-list { grid-column: 1 / span 6; }
@@ -393,6 +393,10 @@ html:not(.js) .live-start, .live-start[hidden] { display: none; }
 .table.changes td:first-child { white-space: normal; font-weight: 400; color: var(--ink-soft); }
 @media (max-width: 760px) { .changes td { width: auto; } }
 
+/* The screen viewer inside a case page */
+.case-section > .viewer { margin-top: clamp(28px, 3vw, 40px); padding: clamp(20px, 4vw, 56px); background: var(--sky); border-radius: var(--radius); }
+.case-section .design-body p + p { margin-top: -8px; color: var(--ink-soft); }
+
 /* Before and after, at the same scale */
 .compare { display: grid; grid-template-columns: repeat(2, minmax(0, 264px)) minmax(0, 1fr); gap: 32px clamp(24px, 4vw, 56px); align-items: start; margin-top: clamp(28px, 3vw, 40px); padding: clamp(20px, 3vw, 40px); background: var(--sky); border-radius: var(--radius); }
 .compare figure { display: flex; flex-direction: column; gap: 14px; }
@@ -416,7 +420,11 @@ html:not(.js) .live-start, .live-start[hidden] { display: none; }
 .reader-view code { font-family: var(--mono); font-size: 14px; line-height: 1.75; color: var(--ink); }
 .readers figcaption { font-size: 15px; color: var(--ink-soft); }
 .readers figcaption strong { display: block; font-size: 17px; font-weight: 500; }
-@media (max-width: 860px) { .readers { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+@media (max-width: 860px) {
+  .readers { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .reader-view:has(pre) { aspect-ratio: auto; }
+  .reader-view pre { padding-block: 24px; }
+}
 
 /* One page-load sequence (home hero only) */
 @media (prefers-reduced-motion: no-preference) {
