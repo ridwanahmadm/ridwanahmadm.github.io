@@ -14,9 +14,10 @@ const rel = (p) => (/^(https?:|mailto:|#|\.\.\/)/.test(p) ? p : `../${p}`);
 // Screen recordings never autoplay: each has a visible play/pause button (WCAG 2.2.2).
 const phone = (name) => `<div class="phone"><div class="phone-screen"><video src="../assets/media/app-${name}.mp4" poster="../assets/media/app-${name}.jpg" muted playsinline preload="none"></video></div></div>`;
 const clip = (name, label) => `<div class="phone" data-clip="${esc(label)}"><div class="phone-screen"><video src="../assets/media/app-${name}.mp4" poster="../assets/media/app-${name}.jpg" muted playsinline preload="none"></video></div><button class="clip-btn" type="button"></button></div>`;
+const warm = (c) => (c.theme === 'warm' ? ' plate--warm' : ' plate--lavender');
 const still = (img) => `<div class="phone"><div class="phone-screen"><img src="${rel(img)}" alt="" loading="lazy" decoding="async"></div></div>`;
 
-const fig = (b) => `<figure class="fig${b.small ? ' is-small' : ''}">
+const fig = (b) => `<figure class="fig${b.small ? ' is-small' : ''}${b.mid || b.tall ? ' is-mid' : ''}">
           <div class="fig-frame${b.tall ? ' is-tall' : ''}"${b.tall ? ' tabindex="0" role="region" aria-label="' + esc(b.alt) + ', scrollable"' : ''}><img src="${rel(b.src)}" alt="${esc(b.alt)}" width="${b.w}" height="${b.h}" loading="lazy" decoding="async"></div>${b.caption ? `
           <figcaption>${esc(b.caption)}</figcaption>` : ''}
         </figure>`;
@@ -26,10 +27,36 @@ const FILMS = {
   siiru: { src: 'assets/media/siiru-showreel-id-en.mp4', poster: 'assets/media/siiru-showreel-poster.jpg', vtt: 'assets/media/siiru-showreel-en.vtt', label: 'Siiru product film, Indonesia edition in English', play: 'Play the film (2:00)' },
   mahabbati: { src: 'assets/media/mahabbati-film-en.mp4', poster: 'assets/media/mahabbati-film-poster.jpg', vtt: 'assets/media/mahabbati-film-en.vtt', label: 'Mahabbati company profile, English edition', play: 'Play the film (1:29)' },
 };
-const film = (key) => { const f = FILMS[key]; return `<div class="film" data-film style="margin-top:28px;width:min(980px,calc(100vw - 2 * var(--gutter)))">
+const film = (key) => { const f = FILMS[key]; return `<div class="film" data-film>
           <video src="${rel(f.src)}" poster="${rel(f.poster)}" controls playsinline preload="none" aria-label="${esc(f.label)}"><track kind="captions" srclang="en" label="English" src="${rel(f.vtt)}" default></video>
           <button class="film-play" type="button"><span>${PLAY}${esc(f.play)}</span></button>
         </div>`; };
+
+// A working product inside the page. Nothing loads until someone asks for it; on small
+// screens, and without JavaScript, the link opens the real site instead.
+const live = (b) => `<div class="live" data-live="${esc(b.src)}" data-title="${esc(b.title)}">
+          <div class="live-stage"><div class="phone live-phone"><div class="phone-screen"><img src="${rel(b.poster)}" alt="${esc(b.alt)}" width="600" height="1305" loading="lazy" decoding="async"></div></div></div>
+          <div class="live-text">
+            ${b.body.map((t) => `<p>${esc(t)}</p>`).join('\n            ')}
+            <p class="links"><button class="btn live-start" type="button">${esc(b.start)}</button><a class="link live-open" href="${esc(b.src)}" target="_blank" rel="noopener">${esc(b.open)}</a></p>
+            <p class="meta live-status" role="status"></p>
+            <dl class="words"><div><dt>In the app</dt><dd>In English</dd></div>${b.words.map(([k, v]) => `<div><dt lang="id">${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+          </div>
+        </div>`;
+
+// Two versions of one screen at the same scale, next to the order that explains the change.
+const compare = (b) => `<div class="compare">
+          ${b.items.map((x) => `<figure><img src="${rel(x.src)}" alt="${esc(x.alt)}" width="${x.w}" height="${x.h}" loading="lazy" decoding="async"><figcaption><strong>${esc(x.t)}</strong>${esc(x.d)}</figcaption></figure>`).join('\n          ')}
+          <div class="compare-order"><h3>${esc(b.title)}</h3><ol>${b.order.map(([k, v]) => `<li><strong>${esc(k)}</strong>${esc(v)}</li>`).join('')}</ol></div>
+        </div>`;
+
+// One system, shown the way each reader gets it.
+const readers = (b) => `<div class="readers">
+          ${b.items.map((x) => `<figure><div class="reader-view">${x.img ? `<img src="${rel(x.img)}" alt="${esc(x.alt)}" width="${x.w}" height="${x.h}" loading="lazy" decoding="async">` : `<pre tabindex="0" role="region" aria-label="${esc(x.label)}"><code>${esc(x.code)}</code></pre>`}</div><figcaption><strong>${esc(x.who)}</strong>${esc(x.text)}</figcaption></figure>`).join('\n          ')}
+        </div>`;
+
+// Short blocks read with the text; media takes the full width below it.
+const INLINE = new Set(['stats', 'modes', 'note', 'changes']);
 
 function block(b) {
   switch (b.type) {
@@ -38,7 +65,7 @@ function block(b) {
     case 'phones': return `<div class="phones" style="--n:${b.items.length}">
           ${b.items.map(([v, t, d]) => `<figure>${clip(v, t)}<figcaption><strong>${esc(t)}</strong>${esc(d)}</figcaption></figure>`).join('\n          ')}
         </div>`;
-    case 'screens': return `<div class="phones phones--lavender" style="--n:${b.items.length}">
+    case 'screens': return `<div class="phones phones--${b.theme === 'warm' ? 'warm' : 'lavender'}" style="--n:${b.items.length}">
           ${b.items.map(([img, t, d]) => `<figure>${still(img)}<figcaption><strong>${esc(t)}</strong>${esc(d)}</figcaption></figure>`).join('\n          ')}
         </div>`;
     case 'vertical': return `<div class="vertical"><video src="${rel(b.src)}" poster="${rel(b.poster)}" controls playsinline preload="none" aria-label="${esc(b.label)}"></video></div>`;
@@ -46,10 +73,17 @@ function block(b) {
     case 'modes': return `<dl class="modes">${b.items.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
     case 'note': return `<div class="note"><p>${esc(b.text)}</p></div>`;
     case 'film': return film(b.film || 'siiru');
-    case 'builds': return `<div class="builds" style="grid-template-columns:repeat(${b.items.length},1fr);margin-top:28px">${b.items.map(([href, img, t, d]) => `<a class="build" href="${href}" rel="noopener">
+    case 'builds': return `<div class="builds" style="grid-template-columns:repeat(${b.items.length},1fr)">${b.items.map(([href, img, t, d]) => `<a class="build" href="${href}" rel="noopener">
             <div class="build-shot"><img src="${rel(img)}" alt="${esc(t)}" loading="lazy" decoding="async"></div>
             <span class="t">${esc(t)}</span><span class="meta">${esc(d)}</span>
           </a>`).join('')}</div>`;
+    case 'changes': return `<table class="table changes">
+          <thead><tr>${b.head.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
+          <tbody>${b.rows.map(([x, y]) => `<tr><td data-label="${esc(b.head[0])}">${esc(x)}</td><td data-label="${esc(b.head[1])}">${esc(y)}</td></tr>`).join('')}</tbody>
+        </table>`;
+    case 'live': return live(b);
+    case 'compare': return compare(b);
+    case 'readers': return readers(b);
     default: throw new Error(`Unknown block type: ${b.type}`);
   }
 }
@@ -57,7 +91,7 @@ function block(b) {
 function cover(slug, c) {
   const vt = `style="view-transition-name: cover-${slug}"`;
   if (c.plate) return `<div class="cover" ${vt}><div class="plate" data-preview role="img" aria-label="${esc(c.alt)}">${c.plate.map(phone).join('')}</div></div>`;
-  if (c.stills) return `<div class="cover" ${vt}><div class="plate plate--lavender" role="img" aria-label="${esc(c.alt)}">${c.stills.map(still).join('')}</div></div>`;
+  if (c.stills) return `<div class="cover" ${vt}><div class="plate${warm(c)}" role="img" aria-label="${esc(c.alt)}">${c.stills.map(still).join('')}</div></div>`;
   return `<div class="cover" ${vt}><img src="${rel(c.src)}" alt="${esc(c.alt)}" width="${c.w}" height="${c.h}" fetchpriority="high" decoding="async"></div>`;
 }
 
@@ -66,11 +100,18 @@ function page(slug, i) {
   const nextSlug = order[(i + 1) % order.length];
   const next = cases[nextSlug];
   const ogImage = `${SITE}/${c.cover.poster || c.cover.src}`;
-  const sections = c.sections.map((s) => `<section class="case-section">
+  const sections = c.sections.map((s) => {
+    const blocks = s.blocks || [];
+    const inline = blocks.filter((b) => INLINE.has(b.type)).map(block);
+    const media = blocks.filter((b) => !INLINE.has(b.type)).map(block);
+    return `<section class="case-section"${s.id ? ` id="${s.id}"` : ''}>
         <h2>${esc(s.heading)}</h2>
-        ${(s.body || []).map((p) => `<p>${esc(p)}</p>`).join('\n        ')}
-        ${(s.blocks || []).map(block).join('\n        ')}
-      </section>`).join('\n      ');
+        <div class="case-text">
+          ${[...(s.body || []).map((p) => `<p>${esc(p)}</p>`), ...inline].join('\n          ')}
+        </div>
+        ${media.join('\n        ')}
+      </section>`;
+  }).join('\n      ');
   const links = (c.links || []).map(([label, href]) => `<a class="link" href="${rel(href)}" rel="noopener">${esc(label)}</a>`).join('');
 
   return `<!doctype html>
@@ -104,7 +145,8 @@ function page(slug, i) {
       <a class="name" href="../index.html">Ridwan<span> Ahmad Ma'arif</span></a>
       <nav class="menu" aria-label="Main">
         <a href="../index.html#work" aria-current="page">Work</a>
-        <a href="../index.html#siiru">Siiru</a>
+        <a href="../index.html#lead">Leadership</a>
+        <a href="../index.html#ai">AI</a>
         <a href="../index.html#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -118,6 +160,7 @@ function page(slug, i) {
         <h1 class="display">${esc(c.title)}</h1>
         <p class="lead">${esc(c.summary)}</p>
         ${c.part ? `<p class="part"><strong>My part:</strong> ${esc(c.part)}</p>` : ''}
+        ${c.live ? `<p class="links case-live">${c.live.map(([label, href], k) => `<a class="${k ? 'link' : 'btn'}" href="${esc(href)}"${/^https?:/.test(href) ? ' target="_blank" rel="noopener"' : ''}>${esc(label)}</a>`).join('')}</p>` : ''}
         <dl class="facts">${c.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
         ${cover(slug, c.cover)}
       </div>
@@ -125,11 +168,8 @@ function page(slug, i) {
 
     <div class="case-body">
       <div class="wrap">
-        <div class="col">
-      ${sections}
-        ${c.note ? `<p class="footnote">${esc(c.note)}</p>` : ''}
-        ${links ? `<p class="links" style="margin-top:28px">${links}</p>` : ''}
-        </div>
+        ${sections}
+        ${c.note || links ? `<div class="case-foot">${c.note ? `<p class="footnote">${esc(c.note)}</p>` : ''}${links ? `<p class="links">${links}</p>` : ''}</div>` : ''}
         <div class="case-end">
           <a class="next" href="${nextSlug}.html"><small>Next project</small><span class="h3">${esc(next.title)}</span></a>
           <a class="link" href="../index.html#work">All work</a>
@@ -147,7 +187,7 @@ function page(slug, i) {
         <a class="link" href="https://www.linkedin.com/in/ridwanam/" rel="noopener">LinkedIn</a>
       </p>
       <div class="foot">
-        <span>© 2026 Ridwan Ahmad Ma'arif. Set in Plus Jakarta Sans by Tokotype.</span>
+        <span>© 2027 Ridwan Ahmad Ma'arif. Set in Plus Jakarta Sans by Tokotype.</span>
         <a href="#main">Back to top</a>
       </div>
     </div>
