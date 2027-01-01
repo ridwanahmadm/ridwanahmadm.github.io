@@ -17,7 +17,7 @@ v1 read as AI-generated and tiring to read. An audit against Anthropic's `fronte
 | Name | Hex | Role |
 | --- | --- | --- |
 | Paper | `#F6F9FC` | Page background |
-| Sky | `#E3F0FB` | Hero, Siiru band, media plates |
+| Sky | `#E3F0FB` | Hero, leadership band, media plates |
 | Ink | `#0E2A44` | Text, deep-sea navy (from v1 #142E45) |
 | Ink soft | `#475C71` | Secondary text (≥ 5.4:1 on every light background) |
 | Sea | `#1A619E` | Links and the one interactive accent (≥ 5.0:1 on every light background) |
@@ -46,7 +46,7 @@ Every text/background pair passes AA with margin: 4.5:1 for normal text, 3:1 for
 
 ## Layout
 
-12-column grid, 1240px max, left-aligned. Sections are introduced by a plain, descriptive H2 (no eyebrow). Work items are rows: text in 4 columns, media in 7, separated by space rather than rules. The first project leads: full-width media, text below on the same columns. Hairlines are kept only where they encode structure: tables, the Siiru list, the facts row and the More work divider. Mobile is one column with 16px gutters.
+12-column grid, 1240px max, left-aligned. Sections are introduced by a plain, descriptive H2 (no eyebrow). Work items are rows: text in 4 columns, media in 7, separated by space rather than rules. The first project leads: full-width media, text below on the same columns. Hairlines are kept only where they encode structure: tables, the screen list, the facts row and the More work divider. Mobile is one column with 16px gutters.
 
 ```
 Ridwan Ahmad Ma'arif                          Work  About  Contact
@@ -58,10 +58,7 @@ Selected work
 [text 4][media 8]   x5, hairlines between
 More work: four text links
 -------------------------------------------------------------------
-Siiru, up close     (sky band — the one bold moment)
-[list of 8 designs + note][large phone, switches on click]
--------------------------------------------------------------------
-How I lead          three columns
+How I lead          (sky band) three columns
 How I use AI        table: work | what AI did | what I decided ; three live builds
 Product films       [16:9 players] chapters as text
 About               bio ; experience table ; research
@@ -74,6 +71,7 @@ Think we'd make a great team?   (deep band) email, LinkedIn
 - Titles name the brand and then the result or the promise ("Hijra: 16% more automatic approvals from a clearer ID check").
 - Warm plate `#F0E7D8` is for Lughati only (from its own paper palette). Ink soft on it is 5.6:1.
 - `live` block: a working product inside the phone frame. The iframe is created only after the visitor presses Start; on small screens and without JavaScript the link opens the site instead.
+- `viewer` block: eight recordings on one phone, in the Siiru case only. It left the home page on 2027-01-01 so that Siiru does not outweigh the other projects.
 - `compare` block: two versions of one screen at the same scale on a Sky plate, with the agreed order beside them (sticky on desktop, below the screens on mobile).
 - `readers` block: one system shown the way each reader gets it. It is the only place a monospace face (`--mono`) is used, and only for real code or rule excerpts.
 - Every case should show one decision that cost something, and say what is not proven.

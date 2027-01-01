@@ -72,19 +72,87 @@
       <section class="case-section">
         <h2>Eight screens and the decision behind each</h2>
         <div class="case-text">
-          <p>These are recordings from the live app. Most of the flows are my designs, and I set the final visual style for all of them.</p>
+          <p>These are recordings from the live app. Most of the flows are my designs, and I set the final visual style for all of them. Choose a screen to see what it does and why.</p>
         </div>
-        <div class="phones" style="--n:4">
-          <figure><div class="phone" data-clip="Home"><div class="phone-screen"><video src="../assets/media/app-home.mp4" poster="../assets/media/app-home.jpg" muted playsinline preload="none"></video></div><button class="clip-btn" type="button"></button></div><figcaption><strong>Home</strong>The next prayer and an AI travel assistant come first. Services sit one tap below.</figcaption></figure>
-          <figure><div class="phone" data-clip="Booking a mutawwif"><div class="phone-screen"><video src="../assets/media/app-mutawwif.mp4" poster="../assets/media/app-mutawwif.jpg" muted playsinline preload="none"></video></div><button class="clip-btn" type="button"></button></div><figcaption><strong>Booking a mutawwif</strong>Experience, languages, rating, wheelchair support and price are on the card, so guides can be compared at a glance.</figcaption></figure>
-          <figure><div class="phone" data-clip="Transport"><div class="phone-screen"><video src="../assets/media/app-transport.mp4" poster="../assets/media/app-transport.jpg" muted playsinline preload="none"></video></div><button class="clip-btn" type="button"></button></div><figcaption><strong>Transport</strong>Seats and luggage space come before price, with a certified driver badge.</figcaption></figure>
-          <figure><div class="phone" data-clip="Plan Your Trip"><div class="phone-screen"><video src="../assets/media/app-plantrip.mp4" poster="../assets/media/app-plantrip.jpg" muted playsinline preload="none"></video></div><button class="clip-btn" type="button"></button></div><figcaption><strong>Plan Your Trip</strong>Guided questions replace an empty prompt, and the AI shows the steps it takes.</figcaption></figure>
-        </div>
-        <div class="phones" style="--n:4">
-          <figure><div class="phone" data-clip="Insurance claims"><div class="phone-screen"><video src="../assets/media/app-insurance.mp4" poster="../assets/media/app-insurance.jpg" muted playsinline preload="none"></video></div><button class="clip-btn" type="button"></button></div><figcaption><strong>Insurance claims</strong>Active protection, the claim deadline and three steps sit on the first screen.</figcaption></figure>
-          <figure><div class="phone" data-clip="Waqaf and sadaqah"><div class="phone-screen"><video src="../assets/media/app-sadaqah.mp4" poster="../assets/media/app-sadaqah.jpg" muted playsinline preload="none"></video></div><button class="clip-btn" type="button"></button></div><figcaption><strong>Waqaf and sadaqah</strong>Each gift is a concrete item with a price and one Donate button.</figcaption></figure>
-          <figure><div class="phone" data-clip="Send Dua"><div class="phone-screen"><video src="../assets/media/app-senddua.mp4" poster="../assets/media/app-senddua.jpg" muted playsinline preload="none"></video></div><button class="clip-btn" type="button"></button></div><figcaption><strong>Send Dua</strong>Pilgrims create a dua folder; friends add duas through a WhatsApp link.</figcaption></figure>
-          <figure><div class="phone" data-clip="Services"><div class="phone-screen"><video src="../assets/media/app-services.mp4" poster="../assets/media/app-services.jpg" muted playsinline preload="none"></video></div><button class="clip-btn" type="button"></button></div><figcaption><strong>Services</strong>Seventeen services grouped by intent, with New and Soon labels.</figcaption></figure>
+        <div class="viewer">
+          <ul class="designs viewer-list">
+            <li class="design">
+              <button type="button" aria-expanded="true" aria-controls="d-home"><span>Home</span></button>
+              <div class="design-body" id="d-home"><div>
+                <div class="phone design-phone" data-clip="Home"><div class="phone-screen"><video src="../assets/media/app-home.mp4" poster="../assets/media/app-home.jpg" muted playsinline preload="none"></video></div><button class="clip-btn" type="button"></button></div>
+                <p>The home screen leads with what a Muslim needs today: the next prayer time and an AI assistant for travel questions. Services sit one tap below.</p>
+                <p>An app people open every day is already trusted when they start planning a trip.</p>
+              </div></div>
+            </li>
+            <li class="design">
+              <button type="button" aria-expanded="false" aria-controls="d-mutawwif"><span>Booking a mutawwif</span></button>
+              <div class="design-body" id="d-mutawwif"><div>
+                <div class="phone design-phone" data-clip="Booking a mutawwif"><div class="phone-screen"><video src="../assets/media/app-mutawwif.mp4" poster="../assets/media/app-mutawwif.jpg" muted playsinline preload="none"></video></div><button class="clip-btn" type="button"></button></div>
+                <p>Each guide card shows years of experience, city, languages, rating, wheelchair support and a starting price, with Quick Book on the card itself.</p>
+                <p>People compare guides without opening every profile. I wrote a think-aloud usability test with SUS scoring for this flow.</p>
+              </div></div>
+            </li>
+            <li class="design">
+              <button type="button" aria-expanded="false" aria-controls="d-transport"><span>Transport</span></button>
+              <div class="design-body" id="d-transport"><div>
+                <div class="phone design-phone" data-clip="Transport"><div class="phone-screen"><video src="../assets/media/app-transport.mp4" poster="../assets/media/app-transport.jpg" muted playsinline preload="none"></video></div><button class="clip-btn" type="button"></button></div>
+                <p>Cars are listed by seats and luggage space before price, with a certified driver badge on every option.</p>
+                <p>Pilgrims travel as families with heavy bags, so capacity decides the booking.</p>
+              </div></div>
+            </li>
+            <li class="design">
+              <button type="button" aria-expanded="false" aria-controls="d-plantrip"><span>Plan Your Trip, with AI</span></button>
+              <div class="design-body" id="d-plantrip"><div>
+                <div class="phone design-phone" data-clip="Plan Your Trip, with AI"><div class="phone-screen"><video src="../assets/media/app-plantrip.mp4" poster="../assets/media/app-plantrip.jpg" muted playsinline preload="none"></video></div><button class="clip-btn" type="button"></button></div>
+                <p>A few plain questions replace an empty prompt. While the plan is built, the app shows what it is doing: finding places in Madinah, fitting prayer times, planning the route.</p>
+                <p>Guided input gives better results, and visible steps make the plan easier to trust. Planning a DIY Umrah can otherwise take 40 to 60 hours.</p>
+              </div></div>
+            </li>
+            <li class="design">
+              <button type="button" aria-expanded="false" aria-controls="d-insurance"><span>Insurance claims</span></button>
+              <div class="design-body" id="d-insurance"><div>
+                <div class="phone design-phone" data-clip="Insurance claims"><div class="phone-screen"><video src="../assets/media/app-insurance.mp4" poster="../assets/media/app-insurance.jpg" muted playsinline preload="none"></video></div><button class="clip-btn" type="button"></button></div>
+                <p>The claim is the starting point. Active protection, the claim deadline and three steps (choose, fill in, submit) are on the first screen.</p>
+                <p>People file claims while stressed and far from home.</p>
+              </div></div>
+            </li>
+            <li class="design">
+              <button type="button" aria-expanded="false" aria-controls="d-sadaqah"><span>Waqaf and sadaqah</span></button>
+              <div class="design-body" id="d-sadaqah"><div>
+                <div class="phone design-phone" data-clip="Waqaf and sadaqah"><div class="phone-screen"><video src="../assets/media/app-sadaqah.mp4" poster="../assets/media/app-sadaqah.jpg" muted playsinline preload="none"></video></div><button class="clip-btn" type="button"></button></div>
+                <p>Each gift is a concrete item with a price, such as an iftar food pack at Masjidil Haram, with a single Donate button.</p>
+                <p>A specific gift is easier to decide on than an open amount.</p>
+              </div></div>
+            </li>
+            <li class="design">
+              <button type="button" aria-expanded="false" aria-controls="d-senddua"><span>Send Dua</span></button>
+              <div class="design-body" id="d-senddua"><div>
+                <div class="phone design-phone" data-clip="Send Dua"><div class="phone-screen"><video src="../assets/media/app-senddua.mp4" poster="../assets/media/app-senddua.jpg" muted playsinline preload="none"></video></div><button class="clip-btn" type="button"></button></div>
+                <p>Pilgrims create a dua folder, and friends and family add their duas through a WhatsApp link.</p>
+                <p>It builds on a tradition people already practise, and every shared link brings someone new to the app.</p>
+              </div></div>
+            </li>
+            <li class="design">
+              <button type="button" aria-expanded="false" aria-controls="d-services"><span>Services</span></button>
+              <div class="design-body" id="d-services"><div>
+                <div class="phone design-phone" data-clip="Services"><div class="phone-screen"><video src="../assets/media/app-services.mp4" poster="../assets/media/app-services.jpg" muted playsinline preload="none"></video></div><button class="clip-btn" type="button"></button></div>
+                <p>Seventeen services are grouped by what people want to do: worship, travel and protection, with New and Soon labels.</p>
+                <p>The catalogue can keep growing without becoming hard to scan.</p>
+              </div></div>
+            </li>
+          </ul>
+          <div class="viewer-stage">
+            <div class="phone"><div class="phone-screen">
+              <video src="../assets/media/app-home.mp4" poster="../assets/media/app-home.jpg" muted playsinline aria-hidden="true" preload="none"></video>
+              <video src="../assets/media/app-mutawwif.mp4" poster="../assets/media/app-mutawwif.jpg" muted playsinline aria-hidden="true" preload="none"></video>
+              <video src="../assets/media/app-transport.mp4" poster="../assets/media/app-transport.jpg" muted playsinline aria-hidden="true" preload="none"></video>
+              <video src="../assets/media/app-plantrip.mp4" poster="../assets/media/app-plantrip.jpg" muted playsinline aria-hidden="true" preload="none"></video>
+              <video src="../assets/media/app-insurance.mp4" poster="../assets/media/app-insurance.jpg" muted playsinline aria-hidden="true" preload="none"></video>
+              <video src="../assets/media/app-sadaqah.mp4" poster="../assets/media/app-sadaqah.jpg" muted playsinline aria-hidden="true" preload="none"></video>
+              <video src="../assets/media/app-senddua.mp4" poster="../assets/media/app-senddua.jpg" muted playsinline aria-hidden="true" preload="none"></video>
+              <video src="../assets/media/app-services.mp4" poster="../assets/media/app-services.jpg" muted playsinline aria-hidden="true" preload="none"></video>
+            </div><button class="clip-btn" type="button"></button></div>
+          </div>
         </div>
       </section>
       <section class="case-section">

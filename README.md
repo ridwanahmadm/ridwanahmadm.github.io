@@ -9,7 +9,7 @@ A static site with no framework and no runtime dependencies: HTML, CSS and ES mo
 
 ```
 DESIGN.md               Design contract: tokens, layout, motion and writing rules (read first)
-index.html              Home: hero, selected work, Siiru up close, how I lead, AI, product films, about, contact
+index.html              Home: hero, selected work, how I lead, AI, product films, about, contact
 work/*.html             Case studies (generated, don't edit by hand)
 content/cases.json      Source for every case study
 tools/build.mjs         Generates work/*.html and sitemap.xml from content/cases.json
