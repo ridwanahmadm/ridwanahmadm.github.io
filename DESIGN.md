@@ -46,7 +46,7 @@ Every text/background pair passes AA with margin: 4.5:1 for normal text, 3:1 for
 
 ## Layout
 
-12-column grid, 1240px max, left-aligned. Sections are introduced by a plain, descriptive H2 (no eyebrow). Work items are rows: text in 4 columns, media in 7, separated by space rather than rules. Hairlines are kept only where they encode structure: tables, the Siiru list, the facts row and the More work divider. Mobile is one column with 16px gutters.
+12-column grid, 1240px max, left-aligned. Sections are introduced by a plain, descriptive H2 (no eyebrow). Work items are rows: text in 4 columns, media in 7, separated by space rather than rules. The first project leads: full-width media, text below on the same columns. Hairlines are kept only where they encode structure: tables, the Siiru list, the facts row and the More work divider. Mobile is one column with 16px gutters.
 
 ```
 Ridwan Ahmad Ma'arif                          Work  About  Contact
@@ -74,6 +74,8 @@ Think we'd make a great team?   (deep band) email, LinkedIn
 - Titles name the brand and then the result or the promise ("Hijra: 16% more automatic approvals from a clearer ID check").
 - Warm plate `#F0E7D8` is for Lughati only (from its own paper palette). Ink soft on it is 5.6:1.
 - `live` block: a working product inside the phone frame. The iframe is created only after the visitor presses Start; on small screens and without JavaScript the link opens the site instead.
+- `compare` block: two versions of one screen at the same scale on a Sky plate, with the agreed order beside them (sticky on desktop, below the screens on mobile).
+- `readers` block: one system shown the way each reader gets it. It is the only place a monospace face (`--mono`) is used, and only for real code or rule excerpts.
 - Every case should show one decision that cost something, and say what is not proven.
 
 ## Motion

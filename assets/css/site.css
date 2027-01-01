@@ -12,6 +12,7 @@
   --deep: #0b2239;
 
   --font: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; /* code excerpts only */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   --gutter: clamp(16px, 4vw, 48px);
@@ -145,6 +146,14 @@ a.work-media { display: block; }
   .work { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .work-text, .work-media { grid-column: auto; }
   .work-media { order: -1; }
+}
+/* The first project leads: its media takes the full width, its text sits below on the same columns. */
+@media (min-width: 861px) {
+  .work.is-lead .work-media { grid-column: 1 / -1; order: -1; aspect-ratio: 2 / 1; }
+  .work.is-lead .work-text { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
+  .work.is-lead .work-text > * { grid-column: 6 / -1; }
+  .work.is-lead .work-text > .h3 { grid-column: 1 / span 4; grid-row: 1 / span 4; }
+  .work.is-lead .cta { justify-self: start; }
 }
 .more { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; margin-top: clamp(56px, 7vw, 96px); padding-top: 28px; border-top: 1px solid var(--line); }
 .more h3 { grid-column: 1 / span 4; font-size: 17px; font-weight: 500; }
@@ -383,6 +392,31 @@ html:not(.js) .live-start, .live-start[hidden] { display: none; }
 .changes td { width: 50%; }
 .table.changes td:first-child { white-space: normal; font-weight: 400; color: var(--ink-soft); }
 @media (max-width: 760px) { .changes td { width: auto; } }
+
+/* Before and after, at the same scale */
+.compare { display: grid; grid-template-columns: repeat(2, minmax(0, 264px)) minmax(0, 1fr); gap: 32px clamp(24px, 4vw, 56px); align-items: start; margin-top: clamp(28px, 3vw, 40px); padding: clamp(20px, 3vw, 40px); background: var(--sky); border-radius: var(--radius); }
+.compare figure { display: flex; flex-direction: column; gap: 14px; }
+.compare img { width: 100%; border-radius: var(--radius); }
+.compare figcaption { order: -1; font-size: 14px; line-height: 1.5; color: var(--ink-soft); min-height: 4.5em; }
+.compare figcaption strong { display: block; font-size: 17px; font-weight: 500; }
+.compare-order { position: sticky; top: 96px; }
+.compare-order h3 { font-size: 17px; font-weight: 500; margin-bottom: 16px; }
+.compare-order ol { counter-reset: step; max-width: 26em; }
+.compare-order li { counter-increment: step; position: relative; padding: 14px 0 14px 32px; border-top: 1px solid var(--line); font-size: 15px; color: var(--ink-soft); }
+.compare-order li::before { content: counter(step); position: absolute; left: 0; color: var(--sea); font-weight: 500; }
+.compare-order strong { display: block; font-weight: 500; }
+@media (max-width: 860px) { .compare { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; padding: 20px 16px; } .compare-order { position: static; grid-column: 1 / -1; } }
+
+/* One design system, three readers */
+.readers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: clamp(28px, 3vw, 40px); }
+.readers figure { display: grid; gap: 14px; align-content: start; }
+.reader-view { aspect-ratio: 8 / 5; border-radius: var(--radius); overflow: hidden; background: var(--sky); }
+.reader-view img { width: 100%; height: 100%; object-fit: cover; }
+.reader-view pre { margin: 0; height: 100%; display: flex; align-items: center; padding: 0 clamp(16px, 2vw, 28px); overflow-x: auto; }
+.reader-view code { font-family: var(--mono); font-size: 14px; line-height: 1.75; color: var(--ink); }
+.readers figcaption { font-size: 15px; color: var(--ink-soft); }
+.readers figcaption strong { display: block; font-size: 17px; font-weight: 500; }
+@media (max-width: 860px) { .readers { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
 
 /* One page-load sequence (home hero only) */
 @media (prefers-reduced-motion: no-preference) {

@@ -157,6 +157,45 @@
           ]
         },
         {
+          "heading": "A design system for designers, developers and AI agents",
+          "id": "design-system",
+          "body": [
+            "Siiru's design system holds 56 component sets, 32 colour styles and 27 text styles in one Figma library. I maintain the library and its documentation.",
+            "A Figma library mostly serves designers. Developers need exact values they can use in code, and AI agents need rules in plain text, or they fill the gaps with colours and components that do not exist. So I worked with Claude to document the system for all three."
+          ],
+          "blocks": [
+            {
+              "type": "readers",
+              "items": [
+                {
+                  "who": "Designers",
+                  "text": "Every component with its variants labelled, a short note on when to use it, and wording rules in English, Indonesian and Malay.",
+                  "img": "assets/img/siiru-ds/buttons.jpg",
+                  "alt": "Siiru buttons in two styles, each shown in five states",
+                  "w": 1200,
+                  "h": 750
+                },
+                {
+                  "who": "Developers",
+                  "text": "One page with live examples, colour, type and spacing as code, and notes on where the app and the websites differ.",
+                  "code": "--siiru-primary: #2E3191;\n--siiru-accent: #10E492;\n--siiru-text-primary: #16172E;\n--siiru-radius-m: 12px;\n--siiru-spacing-m: 16px;",
+                  "label": "Design tokens as CSS variables"
+                },
+                {
+                  "who": "AI agents",
+                  "text": "The same content as plain text and data files, with rules to follow before writing any interface code.",
+                  "code": "Use token names as written.\nNever invent colours, sizes or\ncomponents that are not listed.\nIf code and Figma disagree,\nfollow Figma.",
+                  "label": "Rules for AI agents"
+                }
+              ]
+            },
+            {
+              "type": "note",
+              "text": "The version for AI agents is generated from the page people read, so the two stay in step. Every change is logged, and text colours are checked against WCAG 2.2 AA. The documentation is new, so I have no adoption figures yet."
+            }
+          ]
+        },
+        {
           "heading": "The product film",
           "body": [
             "I directed and built a two-minute film in Remotion, so the video is a React project. One project renders five versions, each with its own language, currency and voice-over. Prices inside the recorded app screens are found with OCR and rewritten in RM or S$, and an automated check reviews all 19 scenes in every version before export."
@@ -206,7 +245,7 @@
           ]
         }
       ],
-      "part": "I designed most of the app's core flows and own its final visual style and design decisions, across app and web. I also made the product film, mentor a junior designer and run design critiques."
+      "part": "I designed most of the app's core flows and own its final visual style and design decisions, across app and web. I also maintain the design system, made the product film, mentor a junior designer and run design critiques."
     },
     "hijra-ekyc": {
       "title": "Hijra: 16% more automatic approvals from a clearer ID check",
@@ -336,7 +375,7 @@
     },
     "hijra-homepage": {
       "title": "Hijra: 12% more monthly transacting users from a clearer homepage",
-      "summary": "Hijra's home screen had grown crowded as teams added features and promotions. I rebuilt its hierarchy around the actions and benefits customers use most.",
+      "summary": "Hijra's home screen had grown crowded as teams added features and promotions. I rebuilt its hierarchy around the actions and benefits customers use most, on a page 38% shorter.",
       "facts": [
         [
           "Role",
@@ -356,7 +395,7 @@
         ]
       ],
       "cover": {
-        "src": "assets/img/work/homepage-cover.webp",
+        "src": "assets/img/work/homepage-cover.jpg",
         "alt": "Redesigned Hijra homepage on two phones",
         "w": 1800,
         "h": 945
@@ -365,39 +404,76 @@
         {
           "heading": "The problem: every team wanted a spot",
           "body": [
-            "Over time, teams had each added a widget. Important promotions sat low on the page, oversized components took valuable space, and customers did not always understand the benefits they already had."
+            "Each team had added its own widget, and the page kept growing. Monthly transacting users were below target, even though the bank already offered benefits such as free transfers."
           ]
         },
         {
           "heading": "What customers told us",
           "body": [
-            "We interviewed employees and entrepreneurs aged 25 to 35 with medium to high digital confidence and balances of up to IDR 5 million. Three themes came up again and again: unclear benefits, weak prompts to act, and features people could not find."
-          ],
-          "blocks": [
-            {
-              "type": "image",
-              "src": "assets/img/work/1135-15343-imgImage90.webp",
-              "alt": "Menu exploration and proposed solutions for the Hijra homepage",
-              "w": 1800,
-              "h": 1158,
-              "caption": "Menu exploration and proposed solutions."
-            }
+            "With the research team, we interviewed employees and entrepreneurs aged 25 to 35 with medium to high digital confidence and balances of up to IDR 5 million. Two things came up: people did not notice a benefit until they opened the feature it belonged to, and nothing on the page prompted them to act.",
+            "Our design audit pointed at the page itself. Components took too much space, and the promotional banner sat at the very bottom."
           ]
         },
         {
           "heading": "Agreeing on one order",
           "body": [
-            "Cross-team ideation and four rounds of design critique, which I facilitated with people from several divisions, turned competing requests into one order: core banking actions first, then featured services, campaigns, prayer times and spiritual wellbeing."
+            "Ideas from several divisions became one agreed order for the page. I then facilitated four rounds of design critique with the same mix of people before we settled on the final design."
           ],
           "blocks": [
             {
-              "type": "image",
-              "src": "assets/img/work/1135-15343-imgImage71.webp",
-              "alt": "Design critique boards from the first round to the final prototype",
-              "w": 1800,
-              "h": 1009,
-              "caption": "Four rounds of critique, from options to prototype."
+              "type": "compare",
+              "items": [
+                {
+                  "src": "assets/img/work/homepage-before.jpg",
+                  "w": 375,
+                  "h": 2334,
+                  "alt": "The old Hijra homepage: balance, top-up, donations, Islamic features, events, experts, and a promotional banner at the bottom",
+                  "t": "Before",
+                  "d": "2,334 px tall. The promotion comes last."
+                },
+                {
+                  "src": "assets/img/work/homepage-after.jpg",
+                  "w": 750,
+                  "h": 2898,
+                  "alt": "The new Hijra homepage: prayer time, campaign banner, balance and transfers, services, savings boxes, featured products and repeat payments",
+                  "t": "After",
+                  "d": "1,449 px tall at the same width."
+                }
+              ],
+              "title": "The order we agreed on",
+              "order": [
+                [
+                  "Prayer time",
+                  "Hijra is an Islamic bank, so the next prayer opens the page."
+                ],
+                [
+                  "Campaign banner",
+                  "Moved from the bottom of the page to the first screen."
+                ],
+                [
+                  "Core banking",
+                  "Balance, top-up, transfer and withdrawal, in the middle of the screen where they are easy to reach."
+                ],
+                [
+                  "Top services",
+                  "Deposits, Umrah savings, e-money and bills."
+                ],
+                [
+                  "Featured products",
+                  "A pair of slots that changes with demand."
+                ],
+                [
+                  "Everything else",
+                  "Repeat payments and smaller features."
+                ]
+              ]
             }
+          ]
+        },
+        {
+          "heading": "The cost of a slot that changes",
+          "body": [
+            "The featured slots help a new or popular feature get noticed. They also carry a risk that we wrote down at the time: someone who uses a shortcut there every week may feel lost when it is replaced. One way to solve it is to let people choose the widget themselves."
           ]
         },
         {
@@ -407,26 +483,26 @@
           ]
         },
         {
-          "heading": "The design: benefits people can see",
+          "heading": "Showing the benefit where people act",
           "body": [
-            "Essential actions stay central and relevant campaigns move up. Small motion cues, such as the free-transfer label, show value without adding clutter."
+            "Customers missed the free transfers because the benefit was explained somewhere else. I put a small animated label, Gratis (free), on the Transfer button itself."
           ],
           "blocks": [
             {
               "type": "image",
-              "src": "assets/img/work/1135-15343-imgImage91.webp",
-              "alt": "The full revised Hijra homepage with grouped actions, services and campaigns",
-              "w": 751,
-              "h": 2898,
-              "caption": "The revised homepage, top to bottom. Scroll inside the frame.",
-              "tall": true
+              "src": "assets/img/work/homepage-free-transfer.jpg",
+              "alt": "The balance section with a red Gratis label on the Transfer button",
+              "w": 718,
+              "h": 344,
+              "caption": "The balance section, with the free-transfer label on the button it describes.",
+              "mid": true
             }
           ]
         },
         {
           "heading": "Outcome",
           "body": [
-            "Monthly transacting users grew 12% and engagement time 8%. Follow-up feedback also showed better awareness of the benefits customers already had."
+            "Monthly transacting users grew 12% and engagement time 8%. Survey results also showed better awareness of free transfers."
           ]
         },
         {
@@ -436,7 +512,7 @@
           ]
         }
       ],
-      "note": "Results as reported in the original project study.",
+      "note": "Results as reported in the original project study. Page heights are measured from the design files at 375 px wide. Phone and account numbers are removed from the screens.",
       "links": [
         [
           "View the original Figma study",
@@ -759,7 +835,7 @@
           "blocks": [
             {
               "type": "image",
-              "src": "assets/img/work/homepage-cover.webp",
+              "src": "assets/img/work/homepage-cover.jpg",
               "alt": "Hijra homepage highlighting free transfers",
               "w": 1800,
               "h": 945
@@ -1177,7 +1253,7 @@
     },
     "lughati": {
       "title": "Lughati: understand the Qur'an you already recite",
-      "summary": "Lughati is a free web app that teaches Indonesian speakers the meaning of Qur'anic Arabic, word by word, starting with Al-Fatihah. I took it from a written brief to a live product in three weeks, with AI agents writing the code.",
+      "summary": "I made Lughati to help Muslims learn Arabic, starting with the words of the Qur'an they already recite. It is a free web app for Indonesian speakers, and it went from a written brief to a live product in three weeks, with AI agents writing the code.",
       "part": "I set the problem, the product rules and every product decision, reviewed each screen, and used the app daily to find what was wrong. AI agents wrote the code and checked word meanings against sources I approved.",
       "live": [
         [
@@ -1221,7 +1297,7 @@
         {
           "heading": "The problem: fluent in the sound, not the meaning",
           "body": [
-            "Many Indonesian Muslims learn to read the Qur'an as children. They recite Al-Fatihah at least 17 times a day in the obligatory prayers, yet many of us stop at the sound. I wanted to understand what I was reciting, so I built the app I was missing.",
+            "Many Indonesian Muslims learn to read the Qur'an as children. They recite Al-Fatihah at least 17 times a day in the obligatory prayers, yet many of us stop at the sound. I made Lughati to help Muslims learn the Arabic behind words they already say every day.",
             "It is for people who can already read Arabic script, have five to fifteen minutes a day and study on their phone. The brief came from my own need. I have not interviewed other learners yet, so its assumptions still have to be tested."
           ]
         },

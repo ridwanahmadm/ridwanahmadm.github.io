@@ -44,6 +44,17 @@ const live = (b) => `<div class="live" data-live="${esc(b.src)}" data-title="${e
           </div>
         </div>`;
 
+// Two versions of one screen at the same scale, next to the order that explains the change.
+const compare = (b) => `<div class="compare">
+          ${b.items.map((x) => `<figure><img src="${rel(x.src)}" alt="${esc(x.alt)}" width="${x.w}" height="${x.h}" loading="lazy" decoding="async"><figcaption><strong>${esc(x.t)}</strong>${esc(x.d)}</figcaption></figure>`).join('\n          ')}
+          <div class="compare-order"><h3>${esc(b.title)}</h3><ol>${b.order.map(([k, v]) => `<li><strong>${esc(k)}</strong>${esc(v)}</li>`).join('')}</ol></div>
+        </div>`;
+
+// One system, shown the way each reader gets it.
+const readers = (b) => `<div class="readers">
+          ${b.items.map((x) => `<figure><div class="reader-view">${x.img ? `<img src="${rel(x.img)}" alt="${esc(x.alt)}" width="${x.w}" height="${x.h}" loading="lazy" decoding="async">` : `<pre tabindex="0" role="region" aria-label="${esc(x.label)}"><code>${esc(x.code)}</code></pre>`}</div><figcaption><strong>${esc(x.who)}</strong>${esc(x.text)}</figcaption></figure>`).join('\n          ')}
+        </div>`;
+
 // Short blocks read with the text; media takes the full width below it.
 const INLINE = new Set(['stats', 'modes', 'note', 'changes']);
 
@@ -71,6 +82,8 @@ function block(b) {
           <tbody>${b.rows.map(([x, y]) => `<tr><td data-label="${esc(b.head[0])}">${esc(x)}</td><td data-label="${esc(b.head[1])}">${esc(y)}</td></tr>`).join('')}</tbody>
         </table>`;
     case 'live': return live(b);
+    case 'compare': return compare(b);
+    case 'readers': return readers(b);
     default: throw new Error(`Unknown block type: ${b.type}`);
   }
 }
