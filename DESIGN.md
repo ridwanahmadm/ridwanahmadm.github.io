@@ -73,7 +73,6 @@ Think we'd make a great team?   (deep band) email, LinkedIn
 - `live` block: a working product inside the phone frame. The iframe is created only after the visitor presses Start; on small screens and without JavaScript the link opens the site instead.
 - `viewer` block: eight recordings on one phone, in the Siiru case only. It left the home page on 2027-01-01 so that Siiru does not outweigh the other projects.
 - `compare` block: two versions of one screen at the same scale on a Sky plate, with the agreed order beside them (sticky on desktop, below the screens on mobile).
-- `readers` block: one system shown the way each reader gets it. It is the only place a monospace face (`--mono`) is used, and only for real code or rule excerpts.
 - Every case should show one decision that cost something, and say what is not proven.
 
 ## Motion
