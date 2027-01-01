@@ -12,7 +12,6 @@
   --deep: #0b2239;
 
   --font: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; /* code excerpts only */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   --gutter: clamp(16px, 4vw, 48px);
@@ -410,21 +409,6 @@ html:not(.js) .live-start, .live-start[hidden] { display: none; }
 .compare-order li::before { content: counter(step); position: absolute; left: 0; color: var(--sea); font-weight: 500; }
 .compare-order strong { display: block; font-weight: 500; }
 @media (max-width: 860px) { .compare { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; padding: 20px 16px; } .compare-order { position: static; grid-column: 1 / -1; } }
-
-/* One design system, three readers */
-.readers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: clamp(28px, 3vw, 40px); }
-.readers figure { display: grid; gap: 14px; align-content: start; }
-.reader-view { aspect-ratio: 8 / 5; border-radius: var(--radius); overflow: hidden; background: var(--sky); }
-.reader-view img { width: 100%; height: 100%; object-fit: cover; }
-.reader-view pre { margin: 0; height: 100%; display: flex; align-items: center; padding: 0 clamp(16px, 2vw, 28px); overflow-x: auto; }
-.reader-view code { font-family: var(--mono); font-size: 14px; line-height: 1.75; color: var(--ink); }
-.readers figcaption { font-size: 15px; color: var(--ink-soft); }
-.readers figcaption strong { display: block; font-size: 17px; font-weight: 500; }
-@media (max-width: 860px) {
-  .readers { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-  .reader-view:has(pre) { aspect-ratio: auto; }
-  .reader-view pre { padding-block: 24px; }
-}
 
 /* One page-load sequence (home hero only) */
 @media (prefers-reduced-motion: no-preference) {

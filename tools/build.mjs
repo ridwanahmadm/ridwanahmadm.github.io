@@ -69,11 +69,6 @@ const compare = (b) => `<div class="compare">
           <div class="compare-order"><h3>${esc(b.title)}</h3><ol>${b.order.map(([k, v]) => `<li><strong>${esc(k)}</strong>${esc(v)}</li>`).join('')}</ol></div>
         </div>`;
 
-// One system, shown the way each reader gets it.
-const readers = (b) => `<div class="readers">
-          ${b.items.map((x) => `<figure><div class="reader-view">${x.img ? `<img src="${rel(x.img)}" alt="${esc(x.alt)}" width="${x.w}" height="${x.h}" loading="lazy" decoding="async">` : `<pre tabindex="0" role="region" aria-label="${esc(x.label)}"><code>${esc(x.code)}</code></pre>`}</div><figcaption><strong>${esc(x.who)}</strong>${esc(x.text)}</figcaption></figure>`).join('\n          ')}
-        </div>`;
-
 // Short blocks read with the text; media takes the full width below it.
 const INLINE = new Set(['stats', 'modes', 'note', 'changes']);
 
@@ -103,7 +98,6 @@ function block(b) {
     case 'live': return live(b);
     case 'compare': return compare(b);
     case 'viewer': return viewer(b);
-    case 'readers': return readers(b);
     default: throw new Error(`Unknown block type: ${b.type}`);
   }
 }
